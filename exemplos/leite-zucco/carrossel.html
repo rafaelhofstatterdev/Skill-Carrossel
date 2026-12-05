@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Zucco assume — v8</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/barlow-condensed/BarlowCondensed-SemiBold.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/barlow-condensed/BarlowCondensed-Bold.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:900;src:url(assets/fonts/barlow-condensed/BarlowCondensed-Black.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(assets/fonts/barlow-condensed/BarlowCondensed-ExtraBold.ttf)}
+:root{--carvao:#25282A;--ocre:#D99A00;--gelo:#F2EEE4;--granito:#A94732;--sup:#2F3337;--linha:#4A5054;--suave:#B5B1A7;
+  --info:"Barlow Condensed","Arial Narrow",sans-serif;--texto:"Barlow",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:var(--texto)}
+.s{width:1080px;height:1440px;position:relative;overflow:hidden;background:var(--carvao);color:var(--gelo);display:none}
+.s:target{display:block}
+body:not(:has(.s:target)) .s{display:block;margin-bottom:40px}
+/* marca no canto, como o "J" do JOTA */
+.marca{position:absolute;top:80px;right:90px;height:52px;z-index:5}
+.chap{position:absolute;top:92px;left:96px;font:700 28px/1 var(--info);letter-spacing:.16em;text-transform:uppercase;color:var(--ocre);display:flex;gap:14px;align-items:center}
+.chap i{width:16px;height:16px;background:var(--granito);display:block}
+.corpo{position:absolute;left:96px;right:96px;top:300px}
+.tit{font:800 76px/1 var(--info);color:var(--gelo);margin-bottom:46px}
+.tit em{font-style:normal;color:var(--ocre)}
+p{font:400 42px/1.42 var(--texto);margin-bottom:36px}
+p b{font-weight:700;color:var(--ocre)}
+p strong{font-weight:700;color:var(--gelo)}
+.rod{position:absolute;bottom:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font:700 30px/1 var(--info);color:var(--ocre)}
+.dots{display:flex;gap:12px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--linha)}.dots i.on{background:var(--ocre)}
+.seta{width:74px;height:74px;border:3px solid var(--gelo);border-radius:3px;display:flex;align-items:center;justify-content:center;font:400 46px/1 var(--texto);color:var(--gelo)}
+.fonte{position:absolute;bottom:26px;right:96px;font:500 20px/1 var(--texto);color:var(--suave)}
+
+/* capa */
+#s1 .foto{position:absolute;inset:0 0 520px 0;background:rgb(225,149,2) url(assets/retrato-rafael-ocre.webp) center 30%/cover}
+#s1 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--carvao))}
+#s1 .chap{top:auto;bottom:540px;z-index:3}
+#s1 .manchete{position:absolute;left:96px;right:96px;bottom:150px;font:500 70px/1.12 var(--texto);color:var(--gelo)}
+#s1 .manchete b{font-weight:700;color:var(--gelo)}
+#s1 .manchete span{color:var(--ocre);font-weight:700}
+
+/* tabela de vendas */
+.venda{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--linha);padding:22px 0}
+.venda div{font:700 46px/1.1 var(--info);text-transform:uppercase}
+.venda div small{display:block;font:500 28px/1.3 var(--texto);text-transform:none;color:var(--suave)}
+.venda b{font:800 50px/1 var(--info);color:var(--ocre);white-space:nowrap}
+
+/* citação */
+#s6 .foto{position:absolute;inset:0 0 560px 0;background:rgb(225,149,2) url(assets/retrato-rafael-ocre.webp) center 25%/cover}
+#s6 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--carvao))}
+#s6 .q{position:absolute;left:96px;right:96px;bottom:170px}
+#s6 .nome{font:800 40px/1 var(--info);letter-spacing:.06em;text-transform:uppercase}
+#s6 .cargo{font:500 30px/1.3 var(--texto);color:var(--suave);margin:8px 0 36px}
+#s6 blockquote{font:italic 700 78px/1.15 var(--texto);color:var(--gelo);border-left:8px solid var(--ocre);padding-left:34px}
+
+/* cta */
+.btn{display:inline-block;margin-top:20px;background:var(--ocre);color:var(--carvao);font:800 46px/1 var(--info);letter-spacing:.06em;padding:26px 44px;border-radius:3px;box-shadow:8px 8px 0 var(--granito)}
+
+.fonte{position:absolute;bottom:150px;left:96px;right:96px;font:500 27px/1.35 var(--texto);color:var(--suave);border-top:2px solid var(--linha);padding-top:16px}
+#s1 .foto{inset:0;background-position:center 20%}
+#s1 .foto{filter:grayscale(1) contrast(1.1)}#s1 .foto:after{background:rgba(37,40,42,.7)}
+
+#s1 .chap{bottom:790px;background:var(--carvao);padding:12px 18px;left:80px}
+#s1 .manchete{top:50%;bottom:auto;transform:translateY(-50%);text-align:center;font:900 118px/.92 var(--info);text-transform:uppercase}
+#s1 .manchete span{display:block;color:var(--ocre);font-weight:900}
+.big{font:900 230px/.85 var(--info);color:var(--ocre)}
+.bar{display:flex;height:90px;margin:50px 0 22px;border-radius:3px;overflow:hidden}
+.bar div{display:flex;align-items:center;padding:0 22px;font:800 36px/1 var(--info)}
+.leg{display:flex;justify-content:space-between}
+.leg div{font:800 58px/1 var(--info)}
+.leg small{display:block;font:600 26px/1.3 var(--info);letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-top:8px}
+.btn2{display:inline-block;margin-top:24px;border:4px solid var(--ocre);color:var(--ocre);font:800 46px/1 var(--info);letter-spacing:.06em;padding:24px 44px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<section class="s" id="s1"><div class="foto"></div><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL">
+<div class="manchete">Leite vendeu a companhia de luz do RS por <i style="font-style:normal;white-space:nowrap">R$ 100 mil.</i><span>Zucco herda a conta.</span></div>
+<div class="rod"><span>@urafazitos</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span></span></div></section>
+
+<section class="s" id="s2"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:240px"><div class="tit">O que o Leite <em>vendeu</em></div>
+<div class="venda"><div>CEEE (luz)<small>A empresa que leva luz até a tua casa · 2021</small></div><b>R$ 100 mil*</b></div>
+<div class="venda"><div>CEEE (linhas de luz)<small>Os fios grandes que cruzam o estado · 2021</small></div><b>R$ 2,67 bi</b></div>
+<div class="venda"><div>Sulgás (gás)<small>O gás encanado do RS · 2021</small></div><b>R$ 927,8 mi</b></div>
+<div class="venda"><div>Corsan (água)<small>A água e o esgoto de 317 cidades · 2022</small></div><b>R$ 4,15 bi</b></div>
+<p style="margin-top:40px;font-size:36px">*A empresa que comprou ficou também com as dívidas, de quase <b>R$ 7 bilhões</b>. E a Sulgás dava lucro: <b>R$ 79,4 milhões</b> só em 2020.</p></div>
+<div class="fonte">Fontes: Governo do RS; B3; Jornal do Comércio; Brasil de Fato.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+
+<section class="s" id="s3"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:240px"><div class="tit">Agora, quem manda na tua luz <em>é o dono da empresa.</em></div>
+<p>Antes, se a luz faltava, tu cobravas o governador. E o governador tu tiras no voto. <strong>Agora, quem decide é o dono da empresa. E nele tu não votas.</strong></p>
+<p>Em janeiro de 2024, bairros de Porto Alegre ficaram dias sem luz. <b>A Prefeitura só pôde reclamar para o órgão que fiscaliza.</b></p>
+<p>Ser do povo não faz a empresa funcionar sozinha. Mas deixa <b>a decisão na mão de quem tu podes cobrar.</b></p></div>
+<div class="fonte">Fontes: TSE, eleições 2026; Prefeitura de Porto Alegre, jan. 2024.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+
+<section class="s" id="s4"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:240px"><div class="tit">E o Zucco? <em>Vai pelo mesmo caminho.</em></div>
+<p>O plano dele não fala em vender. Fala em <strong>alugar</strong>: o Estado continua dono, mas uma empresa cuida do serviço e <strong>cobra de ti por muitos anos</strong>. As estradas estão na lista.</p>
+<p>Ele diz que <strong>não vai vender o Banrisul</strong>. Mas, quando pediram que assinasse esse compromisso no papel, <b>ele não assinou.</b></p>
+<p>Mudou o nome. <b>O caminho é o mesmo, só entrou por outra porta.</b></p></div>
+<div class="fonte">Fontes: Gazeta do Povo; Jornal do Comércio; Rádio Comunitária, 2026.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+
+<section class="s" id="s5"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:270px">
+<div class="big">124h50</div>
+<div class="tit" style="margin-top:20px">de trabalho por mês <em>só para comprar a comida</em> do mês em Porto Alegre</div>
+<div class="bar"><div style="width:56.7%;background:var(--ocre);color:var(--carvao)">56,7%</div><div style="flex:1;background:var(--sup);color:var(--gelo)">43,3%</div></div>
+<div class="leg"><div>R$ 919,78<small>Comida do mês</small></div><div style="text-align:right">R$ 701,22<small>Sobra para todo o resto</small></div></div>
+<p style="margin-top:40px;font-size:36px">Quem ganha um salário mínimo (<strong>R$ 1.621</strong>) gasta mais da metade só com comida. <b>Com o resto, ainda tem que pagar luz, água, gás, aluguel e ônibus.</b></p></div>
+<div class="fonte">Fonte: Dieese/Conab, outubro de 2026.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+
+<section class="s" id="s6"><div class="foto"></div><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL">
+<div class="q"><div class="nome">Rafael</div><div class="cargo">Engenheiro civil · @urafazitos</div>
+<blockquote>“Fundação errada não se conserta trocando a pintura.”</blockquote></div>
+<div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+
+<section class="s" id="s7"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL">
+<div class="corpo" style="top:380px"><div class="tit" style="font-size:120px">Tua conta de luz <em>melhorou</em> depois da privatização?</div>
+<p>Comenta com a tua cidade.</p>
+<div class="btn2">SIGA @URAFAZITOS</div></div>
+<div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><span></span></div></section>
+
+</body>
+</html>
