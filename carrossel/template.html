@@ -2,120 +2,244 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Zucco assume — v8</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<title>Carrossel Rafazitos — biblioteca de lâminas</title>
+<!--
+  COMO USAR
+  1. Copie este arquivo para a pasta do carrossel (ex.: carrosseis/o-que-e-socialismo/carrossel.html)
+     e ajuste o caminho ASSETS abaixo se necessário (padrão: pasta assets/ ao lado do HTML).
+  2. Mantenha só as lâminas que vai usar, na ordem da história. Cada <section class="s"> é uma lâmina.
+     O id (#s1, #s2…), a paginação, o @urafazitos e o "ARRASTE →" são gerados sozinhos pelo script no fim.
+  3. Troque todo texto entre [colchetes]. Fontes vão em <div class="fonte">.
+  4. Renderize: scripts/render.sh carrossel.html png <número de lâminas>
+-->
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=block" rel="stylesheet">
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/barlow-condensed/BarlowCondensed-SemiBold.ttf)}
 @font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/barlow-condensed/BarlowCondensed-Bold.ttf)}
-@font-face{font-family:"Barlow Condensed";font-weight:900;src:url(assets/fonts/barlow-condensed/BarlowCondensed-Black.ttf)}
 @font-face{font-family:"Barlow Condensed";font-weight:800;src:url(assets/fonts/barlow-condensed/BarlowCondensed-ExtraBold.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:900;src:url(assets/fonts/barlow-condensed/BarlowCondensed-Black.ttf)}
 :root{--carvao:#25282A;--ocre:#D99A00;--gelo:#F2EEE4;--granito:#A94732;--sup:#2F3337;--linha:#4A5054;--suave:#B5B1A7;
   --info:"Barlow Condensed","Arial Narrow",sans-serif;--texto:"Barlow",system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#111;font-family:var(--texto)}
 .s{width:1080px;height:1440px;position:relative;overflow:hidden;background:var(--carvao);color:var(--gelo);display:none}
-.s:target{display:block}
-body:not(:has(.s:target)) .s{display:block;margin-bottom:40px}
-/* marca no canto, como o "J" do JOTA */
+.s.on{display:block}
+body.todas .s{display:block;margin-bottom:40px}
+
+/* ---------- base de toda lâmina ---------- */
 .marca{position:absolute;top:80px;right:90px;height:52px;z-index:5}
-.chap{position:absolute;top:92px;left:96px;font:700 28px/1 var(--info);letter-spacing:.16em;text-transform:uppercase;color:var(--ocre);display:flex;gap:14px;align-items:center}
-.chap i{width:16px;height:16px;background:var(--granito);display:block}
-.corpo{position:absolute;left:96px;right:96px;top:300px}
-.tit{font:800 76px/1 var(--info);color:var(--gelo);margin-bottom:46px}
-.tit em{font-style:normal;color:var(--ocre)}
+.corpo{position:absolute;left:96px;right:96px;top:240px}
+.tit{font:800 76px/1 var(--info);margin-bottom:46px}
+.tit em,.manchete em,.big em{font-style:normal;color:var(--ocre)}
 p{font:400 42px/1.42 var(--texto);margin-bottom:36px}
+p.menor{font-size:36px}
 p b{font-weight:700;color:var(--ocre)}
 p strong{font-weight:700;color:var(--gelo)}
-.rod{position:absolute;bottom:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font:700 30px/1 var(--info);color:var(--ocre)}
-.dots{display:flex;gap:12px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--linha)}.dots i.on{background:var(--ocre)}
-.seta{width:74px;height:74px;border:3px solid var(--gelo);border-radius:3px;display:flex;align-items:center;justify-content:center;font:400 46px/1 var(--texto);color:var(--gelo)}
-.fonte{position:absolute;bottom:26px;right:96px;font:500 20px/1 var(--texto);color:var(--suave)}
-
-/* capa */
-#s1 .foto{position:absolute;inset:0 0 520px 0;background:rgb(225,149,2) url(assets/retrato-rafael-ocre.webp) center 30%/cover}
-#s1 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--carvao))}
-#s1 .chap{top:auto;bottom:540px;z-index:3}
-#s1 .manchete{position:absolute;left:96px;right:96px;bottom:150px;font:500 70px/1.12 var(--texto);color:var(--gelo)}
-#s1 .manchete b{font-weight:700;color:var(--gelo)}
-#s1 .manchete span{color:var(--ocre);font-weight:700}
-
-/* tabela de vendas */
-.venda{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--linha);padding:22px 0}
-.venda div{font:700 46px/1.1 var(--info);text-transform:uppercase}
-.venda div small{display:block;font:500 28px/1.3 var(--texto);text-transform:none;color:var(--suave)}
-.venda b{font:800 50px/1 var(--info);color:var(--ocre);white-space:nowrap}
-
-/* citação */
-#s6 .foto{position:absolute;inset:0 0 560px 0;background:rgb(225,149,2) url(assets/retrato-rafael-ocre.webp) center 25%/cover}
-#s6 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--carvao))}
-#s6 .q{position:absolute;left:96px;right:96px;bottom:170px}
-#s6 .nome{font:800 40px/1 var(--info);letter-spacing:.06em;text-transform:uppercase}
-#s6 .cargo{font:500 30px/1.3 var(--texto);color:var(--suave);margin:8px 0 36px}
-#s6 blockquote{font:italic 700 78px/1.15 var(--texto);color:var(--gelo);border-left:8px solid var(--ocre);padding-left:34px}
-
-/* cta */
-.btn{display:inline-block;margin-top:20px;background:var(--ocre);color:var(--carvao);font:800 46px/1 var(--info);letter-spacing:.06em;padding:26px 44px;border-radius:3px;box-shadow:8px 8px 0 var(--granito)}
-
 .fonte{position:absolute;bottom:150px;left:96px;right:96px;font:500 27px/1.35 var(--texto);color:var(--suave);border-top:2px solid var(--linha);padding-top:16px}
-#s1 .foto{inset:0;background-position:center 20%}
-#s1 .foto{filter:grayscale(1) contrast(1.1)}#s1 .foto:after{background:rgba(37,40,42,.7)}
+.rod{position:absolute;bottom:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font:700 30px/1 var(--info);color:var(--ocre);z-index:6}
+.rod .arr{letter-spacing:.1em;color:var(--suave)}
+.dots{display:flex;gap:12px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--linha)}.dots i.on{background:var(--ocre)}
 
-#s1 .chap{bottom:790px;background:var(--carvao);padding:12px 18px;left:80px}
-#s1 .manchete{top:50%;bottom:auto;transform:translateY(-50%);text-align:center;font:900 118px/.92 var(--info);text-transform:uppercase}
-#s1 .manchete span{display:block;color:var(--ocre);font-weight:900}
+/* ---------- CAPA (foto P&B escurecida, texto centralizado) ---------- */
+.capa .foto{position:absolute;inset:0;background:url(assets/retrato-rafael-ocre.webp) center 20%/cover;filter:grayscale(1) contrast(1.1)}
+.capa .foto:after{content:"";position:absolute;inset:0;background:rgba(37,40,42,.7)}
+.capa .manchete{position:absolute;left:80px;right:80px;top:50%;transform:translateY(-50%);text-align:center;font:900 118px/.92 var(--info);text-transform:uppercase}
+.capa .manchete span{display:block;color:var(--ocre)}
+
+/* ---------- CAPA SEM FOTO (pergunta/palavra gigante) ---------- */
+.capa-tipo .manchete{position:absolute;left:80px;right:80px;top:50%;transform:translateY(-50%);text-align:center;font:900 150px/.9 var(--info);text-transform:uppercase}
+.capa-tipo .manchete span{display:block;color:var(--ocre)}
+
+/* ---------- CONCEITO (verbete) ---------- */
+.verbete{font:900 150px/.9 var(--info);text-transform:uppercase;color:var(--ocre)}
+.classe{font:italic 600 36px/1.3 var(--texto);color:var(--suave);margin:18px 0 44px}
+.def{font:600 50px/1.3 var(--texto);border-left:8px solid var(--ocre);padding-left:34px;margin-bottom:44px}
+
+/* ---------- TABELA ---------- */
+.linha-t{display:flex;justify-content:space-between;align-items:baseline;gap:30px;border-bottom:2px solid var(--linha);padding:22px 0}
+.linha-t div{font:700 46px/1.1 var(--info);text-transform:uppercase}
+.linha-t div small{display:block;font:500 28px/1.3 var(--texto);text-transform:none;color:var(--suave)}
+.linha-t b{font:800 50px/1 var(--info);color:var(--ocre);white-space:nowrap}
+
+/* ---------- DADO GIGANTE + BARRA ---------- */
 .big{font:900 230px/.85 var(--info);color:var(--ocre)}
 .bar{display:flex;height:90px;margin:50px 0 22px;border-radius:3px;overflow:hidden}
 .bar div{display:flex;align-items:center;padding:0 22px;font:800 36px/1 var(--info)}
+.bar .a{background:var(--ocre);color:var(--carvao)} .bar .b{flex:1;background:var(--sup)}
 .leg{display:flex;justify-content:space-between}
 .leg div{font:800 58px/1 var(--info)}
 .leg small{display:block;font:600 26px/1.3 var(--info);letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-top:8px}
-.btn2{display:inline-block;margin-top:24px;border:4px solid var(--ocre);color:var(--ocre);font:800 46px/1 var(--info);letter-spacing:.06em;padding:24px 44px;border-radius:3px}
+
+/* ---------- LISTA NUMERADA ---------- */
+.lista{list-style:none}
+.lista li{display:flex;gap:30px;padding:26px 0;border-bottom:2px solid var(--linha)}
+.lista li>b{font:900 80px/.85 var(--info);color:var(--ocre);width:64px;flex-shrink:0}
+.lista li div{font:800 52px/1.05 var(--info);text-transform:uppercase}
+.lista li small{display:block;font:400 32px/1.35 var(--texto);text-transform:none;color:var(--suave);margin-top:10px}
+
+/* ---------- COMPARAÇÃO (dois lados / mito × fato) ---------- */
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.comp>div{padding:34px 30px;border-radius:3px}
+.comp .l{background:var(--sup)} .comp .r{background:var(--ocre);color:var(--carvao)}
+.comp h3{font:800 40px/1 var(--info);letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.comp .l h3{color:var(--suave)}
+.comp p{font-size:34px;line-height:1.35;margin-bottom:22px}
+.comp .r p b,.comp .r p strong{color:var(--carvao)}
+
+/* ---------- LINHA DO TEMPO ---------- */
+.tempo{border-left:6px solid var(--ocre);margin-left:14px}
+.tempo div{position:relative;padding:0 0 40px 50px}
+.tempo div:before{content:"";position:absolute;left:-17px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ocre)}
+.tempo b{display:block;font:900 60px/1 var(--info);color:var(--ocre)}
+.tempo span{display:block;font:400 36px/1.35 var(--texto);margin-top:8px}
+
+/* ---------- FRASE (lâmina clara, para story) ---------- */
+.clara{background:var(--gelo);color:var(--carvao)}
+.clara .rod .arr{color:#5A5E61}.clara .rod{color:#8A6200}.clara .dots i{background:#D3CBB9}
+.frase{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%);font:900 140px/.92 var(--info);text-transform:uppercase}
+.frase em{font-style:normal;color:var(--granito)}
+
+/* ---------- CITAÇÃO (foto colorida) ---------- */
+.citacao .foto{position:absolute;inset:0 0 560px 0;background:rgb(225,149,2) url(assets/retrato-rafael-ocre.webp) center 25%/cover}
+.citacao .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--carvao))}
+.citacao .q{position:absolute;left:96px;right:96px;bottom:170px}
+.citacao .nome{font:800 40px/1 var(--info);letter-spacing:.06em;text-transform:uppercase}
+.citacao .cargo{font:500 30px/1.3 var(--texto);color:var(--suave);margin:8px 0 36px}
+.citacao blockquote{font:italic 700 78px/1.15 var(--texto);border-left:8px solid var(--ocre);padding-left:34px}
+
+/* ---------- CTA ---------- */
+.btn{display:inline-block;margin-top:24px;border:4px solid var(--ocre);color:var(--ocre);font:800 46px/1 var(--info);letter-spacing:.06em;padding:24px 44px;border-radius:3px}
 </style>
 </head>
 <body>
 
-<section class="s" id="s1"><div class="foto"></div><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL">
-<div class="manchete">Leite vendeu a companhia de luz do RS por <i style="font-style:normal;white-space:nowrap">R$ 100 mil.</i><span>Zucco herda a conta.</span></div>
-<div class="rod"><span>@urafazitos</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span></span></div></section>
+<!-- CAPA — fato chocante ou pergunta, ≤ 15 palavras -->
+<section class="s capa"><div class="foto"></div>
+  <div class="manchete">[Fato chocante em linguagem leiga.]<span>[Consequência curta.]</span></div>
+</section>
 
-<section class="s" id="s2"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:240px"><div class="tit">O que o Leite <em>vendeu</em></div>
-<div class="venda"><div>CEEE (luz)<small>A empresa que leva luz até a tua casa · 2021</small></div><b>R$ 100 mil*</b></div>
-<div class="venda"><div>CEEE (linhas de luz)<small>Os fios grandes que cruzam o estado · 2021</small></div><b>R$ 2,67 bi</b></div>
-<div class="venda"><div>Sulgás (gás)<small>O gás encanado do RS · 2021</small></div><b>R$ 927,8 mi</b></div>
-<div class="venda"><div>Corsan (água)<small>A água e o esgoto de 317 cidades · 2022</small></div><b>R$ 4,15 bi</b></div>
-<p style="margin-top:40px;font-size:36px">*A empresa que comprou ficou também com as dívidas, de quase <b>R$ 7 bilhões</b>. E a Sulgás dava lucro: <b>R$ 79,4 milhões</b> só em 2020.</p></div>
-<div class="fonte">Fontes: Governo do RS; B3; Jornal do Comércio; Brasil de Fato.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+<!-- CAPA SEM FOTO — para conceito ("O que é socialismo?") -->
+<section class="s capa-tipo">
+  <div class="manchete">[O que é]<span>[socialismo?]</span></div>
+</section>
 
-<section class="s" id="s3"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:240px"><div class="tit">Agora, quem manda na tua luz <em>é o dono da empresa.</em></div>
-<p>Antes, se a luz faltava, tu cobravas o governador. E o governador tu tiras no voto. <strong>Agora, quem decide é o dono da empresa. E nele tu não votas.</strong></p>
-<p>Em janeiro de 2024, bairros de Porto Alegre ficaram dias sem luz. <b>A Prefeitura só pôde reclamar para o órgão que fiscaliza.</b></p>
-<p>Ser do povo não faz a empresa funcionar sozinha. Mas deixa <b>a decisão na mão de quem tu podes cobrar.</b></p></div>
-<div class="fonte">Fontes: TSE, eleições 2026; Prefeitura de Porto Alegre, jan. 2024.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+<!-- CONCEITO — definição em uma frase popular -->
+<section class="s">
+  <div class="corpo">
+    <div class="verbete">[Palavra]</div>
+    <div class="classe">[como se fala no dia a dia]</div>
+    <div class="def">[Definição em uma frase que qualquer trabalhador entende.]</div>
+    <p>[Exemplo do bolso: aluguel, ônibus, salário, posto de saúde.] <b>[A ideia central em destaque.]</b></p>
+  </div>
+  <div class="fonte">Fonte: [autor, obra ou dado].</div>
+</section>
 
-<section class="s" id="s4"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:240px"><div class="tit">E o Zucco? <em>Vai pelo mesmo caminho.</em></div>
-<p>O plano dele não fala em vender. Fala em <strong>alugar</strong>: o Estado continua dono, mas uma empresa cuida do serviço e <strong>cobra de ti por muitos anos</strong>. As estradas estão na lista.</p>
-<p>Ele diz que <strong>não vai vender o Banrisul</strong>. Mas, quando pediram que assinasse esse compromisso no papel, <b>ele não assinou.</b></p>
-<p>Mudou o nome. <b>O caminho é o mesmo, só entrou por outra porta.</b></p></div>
-<div class="fonte">Fontes: Gazeta do Povo; Jornal do Comércio; Rádio Comunitária, 2026.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+<!-- TEXTO — título editorial + 2–3 parágrafos curtos -->
+<section class="s">
+  <div class="corpo">
+    <div class="tit">[Conclusão primeiro,] <em>[parte em ocre.]</em></div>
+    <p>[Parágrafo curto, frase simples, “tu”.] <strong>[Frase forte em branco.]</strong></p>
+    <p>[Exemplo concreto.] <b>[Ideia em ocre.]</b></p>
+    <p>[Fecho que puxa a próxima lâmina.]</p>
+  </div>
+  <div class="fonte">Fonte: [veículo, órgão, data].</div>
+</section>
 
-<section class="s" id="s5"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL"><div class="corpo" style="top:270px">
-<div class="big">124h50</div>
-<div class="tit" style="margin-top:20px">de trabalho por mês <em>só para comprar a comida</em> do mês em Porto Alegre</div>
-<div class="bar"><div style="width:56.7%;background:var(--ocre);color:var(--carvao)">56,7%</div><div style="flex:1;background:var(--sup);color:var(--gelo)">43,3%</div></div>
-<div class="leg"><div>R$ 919,78<small>Comida do mês</small></div><div style="text-align:right">R$ 701,22<small>Sobra para todo o resto</small></div></div>
-<p style="margin-top:40px;font-size:36px">Quem ganha um salário mínimo (<strong>R$ 1.621</strong>) gasta mais da metade só com comida. <b>Com o resto, ainda tem que pagar luz, água, gás, aluguel e ônibus.</b></p></div>
-<div class="fonte">Fonte: Dieese/Conab, outubro de 2026.</div><div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+<!-- TABELA — até 5 linhas -->
+<section class="s">
+  <div class="corpo">
+    <div class="tit">[Título da tabela] <em>[destaque]</em></div>
+    <div class="linha-t"><div>[Item 1]<small>[explicação leiga · ano]</small></div><b>[valor]</b></div>
+    <div class="linha-t"><div>[Item 2]<small>[explicação leiga · ano]</small></div><b>[valor]</b></div>
+    <div class="linha-t"><div>[Item 3]<small>[explicação leiga · ano]</small></div><b>[valor]</b></div>
+    <p class="menor" style="margin-top:40px">[Nota que explica o número mais chocante.]</p>
+  </div>
+  <div class="fonte">Fontes: [lista].</div>
+</section>
 
-<section class="s" id="s6"><div class="foto"></div><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL">
-<div class="q"><div class="nome">Rafael</div><div class="cargo">Engenheiro civil · @urafazitos</div>
-<blockquote>“Fundação errada não se conserta trocando a pintura.”</blockquote></div>
-<div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div><span style="font:700 30px/1 var(--info);letter-spacing:.1em;color:var(--suave)">ARRASTE →</span></div></section>
+<!-- DADO GIGANTE + BARRA -->
+<section class="s">
+  <div class="corpo" style="top:270px">
+    <div class="big">[124h50]</div>
+    <div class="tit" style="margin-top:20px">[o que o número significa] <em>[em palavras do dia a dia]</em></div>
+    <div class="bar"><div class="a" style="width:57%">[57%]</div><div class="b">[43%]</div></div>
+    <div class="leg"><div>[R$ X]<small>[parte A]</small></div><div style="text-align:right">[R$ Y]<small>[parte B]</small></div></div>
+    <p class="menor" style="margin-top:40px">[Tradução do dado para a vida real.]</p>
+  </div>
+  <div class="fonte">Fonte: [órgão, mês/ano].</div>
+</section>
 
-<section class="s" id="s7"><img class="marca" src="assets/letreiro-rafael-mono-gelo.svg" alt="RAFAEL">
-<div class="corpo" style="top:380px"><div class="tit" style="font-size:120px">Tua conta de luz <em>melhorou</em> depois da privatização?</div>
-<p>Comenta com a tua cidade.</p>
-<div class="btn2">SIGA @URAFAZITOS</div></div>
-<div class="rod"><span>@urafazitos</span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><span></span></div></section>
+<!-- LISTA NUMERADA — 3 a 5 itens -->
+<section class="s">
+  <div class="corpo">
+    <div class="tit">[Título da lista] <em>[destaque]</em></div>
+    <ul class="lista">
+      <li><b>1</b><div>[Item curto]<small>[Explicação em uma linha.]</small></div></li>
+      <li><b>2</b><div>[Item curto]<small>[Explicação em uma linha.]</small></div></li>
+      <li><b>3</b><div>[Item curto]<small>[Explicação em uma linha.]</small></div></li>
+    </ul>
+  </div>
+</section>
 
+<!-- COMPARAÇÃO — dois lados ou MITO × FATO -->
+<section class="s">
+  <div class="corpo">
+    <div class="tit">[Título] <em>[destaque]</em></div>
+    <div class="comp">
+      <div class="l"><h3>[Dizem / Capitalismo]</h3><p>[Argumento comum.]</p><p>[Outro ponto.]</p></div>
+      <div class="r"><h3>[Na real / Socialismo]</h3><p><strong>[Resposta com dado.]</strong></p><p>[Outro ponto.]</p></div>
+    </div>
+  </div>
+  <div class="fonte">Fonte: [lista].</div>
+</section>
+
+<!-- LINHA DO TEMPO — 3 a 5 marcos -->
+<section class="s">
+  <div class="corpo">
+    <div class="tit">[Como chegamos] <em>[até aqui]</em></div>
+    <div class="tempo">
+      <div><b>[1930]</b><span>[O que aconteceu, em uma frase.]</span></div>
+      <div><b>[1988]</b><span>[O que aconteceu, em uma frase.]</span></div>
+      <div><b>[2026]</b><span>[O que aconteceu, em uma frase.]</span></div>
+    </div>
+  </div>
+  <div class="fonte">Fonte: [lista].</div>
+</section>
+
+<!-- FRASE — lâmina clara para story (a tese em ≤ 10 palavras) -->
+<section class="s clara">
+  <img class="marca" src="assets/letreiro-rafael-mono-carvao.svg" alt="RAFAEL" data-fixa>
+  <div class="frase">[A tese] <em>[em poucas palavras.]</em></div>
+</section>
+
+<!-- CITAÇÃO — Rafael, frase ≤ 12 palavras -->
+<section class="s citacao"><div class="foto"></div>
+  <div class="q"><div class="nome">Rafael</div><div class="cargo">Engenheiro civil · @urafazitos</div>
+  <blockquote>“[Frase curta e citável.]”</blockquote></div>
+</section>
+
+<!-- CTA — pergunta para comentar + SIGA -->
+<section class="s">
+  <div class="corpo" style="top:380px">
+    <div class="tit" style="font-size:120px">[Pergunta que gera] <em>[comentário?]</em></div>
+    <p>[Comenta com a tua cidade / tua experiência.]</p>
+    <div class="btn">SIGA @URAFAZITOS</div>
+  </div>
+</section>
+
+<script>
+// Gera id, letreiro, rodapé e paginação de todas as lâminas.
+const S=[...document.querySelectorAll('section.s')];
+S.forEach((s,i)=>{
+  s.id='s'+(i+1);
+  if(!s.querySelector('.marca')){const m=document.createElement('img');m.className='marca';m.alt='RAFAEL';m.src='assets/letreiro-rafael-mono-gelo.svg';s.prepend(m);}
+  const ult=i===S.length-1, prim=i===0;
+  const r=document.createElement('div');r.className='rod';
+  r.innerHTML='<span>@urafazitos</span><div class="dots">'+S.map((_,j)=>'<i'+(j===i?' class="on"':'')+'></i>').join('')+'</div>'+(prim||ult?'<span></span>':'<span class="arr">ARRASTE →</span>');
+  s.append(r);
+});
+const alvo=document.getElementById(location.hash.slice(1));
+if(alvo)alvo.classList.add('on');else document.body.classList.add('todas');
+</script>
 </body>
 </html>

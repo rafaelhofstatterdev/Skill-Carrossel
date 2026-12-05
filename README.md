@@ -4,12 +4,15 @@ Skill **carrossel** para Claude Code: cria carrosséis de Instagram do **Rafazit
 
 ## Conteúdo
 
-- `carrossel/SKILL.md`: princípios, estrutura narrativa, sistema visual e fluxo de trabalho.
-- `carrossel/template.html`: template de 7 lâminas (1080 × 1440).
+Serve para qualquer tema: economia, política, filosofia, sociologia, problemas da cidade, erros do capitalismo, socialismo, desenvolvimentismo e notícias do dia.
+
+- `carrossel/SKILL.md`: regras fixas, fluxo de trabalho, biblioteca de lâminas e sistema visual.
+- `carrossel/template.html`: biblioteca com 12 tipos de lâmina (capa com foto, capa sem foto, conceito, texto, tabela, dado gigante, lista, comparação, linha do tempo, frase, citação e CTA). O rodapé e a paginação são gerados automaticamente.
+- `carrossel/references/tipos.md`: 8 tipos de carrossel (denúncia, conceito, lista, mito × fato, linha do tempo, comparação, problema da cidade, resposta rápida), cada um com sua sequência.
+- `carrossel/references/linguagem.md`: guia de voz e glossário popular, do termo técnico para a palavra do dia a dia.
+- `carrossel/references/checklist.md`: checklist para viralizar, compartilhar, converter seguidor, linguagem, rigor e visual.
 - `carrossel/scripts/render.sh`: renderiza as lâminas em PNG com Chrome headless.
-- `carrossel/references/checklist.md`: checklist para viralizar, compartilhar e converter seguidor.
-- `carrossel/assets/`: letreiro, retrato e Barlow Condensed (OFL).
-- `exemplos/leite-zucco/`: carrossel final "Leite vendeu a companhia de luz do RS por R$ 100 mil".
+- `exemplos/leite-zucco/`: exemplo completo do tipo denúncia.
 
 ## Instalar
 
@@ -21,7 +24,7 @@ ln -s "$PWD/Skill-Carrossel/carrossel" ~/.claude/skills/carrossel
 ## Renderizar
 
 ```bash
-carrossel/scripts/render.sh exemplos/leite-zucco/carrossel.html saida 7
+carrossel/scripts/render.sh carrossel/template.html saida 12
 ```
 
 ## Como a skill nasceu

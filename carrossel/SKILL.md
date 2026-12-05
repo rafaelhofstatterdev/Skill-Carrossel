@@ -1,65 +1,119 @@
 ---
 name: carrossel
-description: Cria, revisa e renderiza carrosséis de Instagram do Rafazitos (@urafazitos) em formato editorial 3:4 (1080×1440), com voz popular de trabalhador para trabalhador, dados com fonte, capa que para o scroll e lâminas que funcionam sozinhas no story. Use sempre que o usuário pedir um carrossel, post, lâminas, slides para Instagram, análise de carrossel ou adaptação de tema político/econômico para rede social do Rafazitos.
+description: Cria, revisa e renderiza carrosséis de Instagram do Rafazitos (@urafazitos) sobre qualquer tema (economia, política, filosofia, sociologia, problemas da cidade, erros do capitalismo, socialismo, desenvolvimentismo, notícias do dia), em formato editorial 3:4 (1080×1440), linguagem popular de trabalhador para trabalhador, dados com fonte, capa que para o scroll e lâminas que funcionam sozinhas no story. Use sempre que pedirem carrossel, post, lâminas, slides para Instagram, análise de carrossel ou adaptação de um tema para a rede do Rafazitos.
 ---
 
 # Carrossel Rafazitos
 
-Carrossel editorial assinado por Rafael (@urafazitos): **política do RS com dado, fonte e lado.** O objetivo é triplo: **viralizar** (alcançar quem não segue), **gerar envio** (DM e story) e **converter seguidor**. No longo prazo, construir Rafael como autoridade política, intelectual e popular.
+Carrossel assinado por Rafael (@urafazitos), engenheiro civil e militante. A assinatura editorial é **dado, fonte e lado**. Cada peça tem três metas: **viralizar** (alcançar quem não segue), **gerar envio** (DM e story) e **converter seguidor**. No longo prazo, a meta é construir Rafael como autoridade política e intelectual popular.
 
-## 1. Princípios (decididos)
+Arquivos desta skill:
+- `template.html` é a biblioteca de lâminas, com 12 componentes prontos.
+- `scripts/render.sh` gera os PNGs.
+- `references/tipos.md` traz as sequências por tipo de carrossel.
+- `references/linguagem.md` é o glossário popular e o guia de voz.
+- `references/checklist.md` é o checklist final.
+- `../exemplos/` guarda os carrosséis prontos que servem de referência de qualidade, não de molde.
 
-1. **Popular de verdade.** O texto tem de ser entendido por um trabalhador sem ensino fundamental completo. Frase curta, palavra do dia a dia, segunda pessoa ("tu"). Termo técnico só traduzido:
-   - concessão/PPP → "alugar o serviço: o Estado segue dono, mas uma empresa cuida e cobra de ti por muitos anos"
-   - acionista → "o dono da empresa"
-   - passivo → "as dívidas"
-   - cesta básica → "a comida do mês"
-   - Aneel → "o órgão que fiscaliza"
-2. **Defende as ideias do Rafazitos.** Posição política, filosófica, sociológica e econômica explícita, mas chegando pelo bolso e pelo voto, nunca pelo conceito. Teoria (Kalecki, Gramsci etc.) vai para a legenda, não para a lâmina.
-3. **Dado, fonte e lado.** Todo número tem fonte no rodapé da lâmina. Opinião é marcada como opinião. Nada de causalidade não provada: dado de contexto é apresentado como contexto ("é essa a conta que o novo governo encontra"), não como consequência.
-4. **Autoridade com rosto.** Rafael aparece: foto na capa (P&B, escurecida) e uma lâmina de citação com foto colorida em fundo ocre. Credencial: engenheiro civil. Metáfora assinatura: *"Fundação errada não se conserta trocando a pintura."*
-5. **Verifique a atualidade antes de escrever.** Pesquise o estado atual dos fatos (eleições, cargos, leis) com WebSearch. Erro de data destrói a credibilidade (ex.: tratar como futura uma eleição que já aconteceu).
-6. **Briga com ideia, não com pessoa.** Sem apelido nem ataque pessoal.
+## 1. Regras que nunca mudam
 
-## 2. Estrutura narrativa (7 lâminas é o padrão)
+1. **Linguagem popular.** O texto tem de ser entendido por um trabalhador sem ensino fundamental completo:
+   - frase curta e "tu";
+   - o exemplo do bolso vem antes do conceito;
+   - termo técnico só aparece traduzido (ver `references/linguagem.md`).
+   
+   Teoria e autores (Marx, Kalecki, Gramsci, Celso Furtado…) podem aparecer, mas sempre traduzidos. A citação acadêmica fica na legenda.
+2. **Defende as ideias do Rafazitos.** A posição de esquerda e socialista é explícita, sem esconder o lado. Mas a crítica é a ideias e estruturas, não a pessoas. Sem apelido nem ataque pessoal. Toda crítica termina numa saída: entender, cobrar, se organizar.
+3. **Dado, fonte e lado:**
+   - todo número tem fonte no rodapé da lâmina e link na legenda;
+   - opinião aparece como opinião;
+   - nada de afirmar causalidade sem prova: dado de contexto se apresenta como contexto.
+   - Antes de escrever, **pesquise com WebSearch se os fatos são atuais** (eleições, cargos, leis, preços). Uma data errada destrói a credibilidade.
+4. **Uma ideia por lâmina.** Se duas lâminas dizem o mesmo, corta uma. Use quantas lâminas a história pede, em geral de 5 a 9.
+5. **Cada lâmina se sustenta sozinha** no story: título próprio, sem "como vimos".
+6. **Alterne a densidade.** Nunca três lâminas densas seguidas. Intercale com dado gigante, lista, frase ou citação.
+7. **Rafael aparece.** A capa leva a foto em P&B ou a pergunta gigante, e uma lâmina de citação leva a foto colorida. Credencial: "Engenheiro civil · @urafazitos".
+8. **Lei eleitoral.** Fora do período de campanha, nada de pedido explícito de voto.
 
-Escreva primeiro uma frase por "batida"; o número de frases é o número de lâminas. Nada de lâmina repetindo a mesma ideia com outras palavras.
+## 2. Fluxo
 
-| # | Função | Regra |
+1. **Entender o tema e escolher o tipo** em `references/tipos.md`: denúncia, conceito, lista, mito × fato, linha do tempo, comparação ou resposta rápida.
+2. **Pesquisar** fatos, números e fontes, anotando a URL de cada um. Para conceitos, use definições de referência e um exemplo brasileiro concreto.
+3. **Definir o gatilho de envio:** para quem a pessoa vai mandar e por quê. Resolver uma discussão ("manda pro teu tio que acha que…") é o gatilho mais forte.
+4. **Escrever uma frase por batida.** O número de frases é o número de lâminas. Passe cada frase no teste popular.
+5. **Montar:**
+   - crie `carrosseis/<tema-em-kebab>/carrossel.html` copiando `template.html`;
+   - copie ou ligue `assets/` ao lado do HTML;
+   - apague as lâminas que não vai usar e reordene;
+   - troque todo texto entre [colchetes].
+   
+   O script do template gera sozinho o id, o letreiro, a paginação, o @ e o "ARRASTE →".
+6. **Renderizar:** `scripts/render.sh carrosseis/<tema>/carrossel.html carrosseis/<tema>/png <n>`.
+7. **Revisar cada PNG** com Read: texto sobreposto, estouro no rodapé, foto cortando o título, linha órfã. Ajuste tamanho e `top` do `.corpo` e renderize de novo.
+8. **Escrever a legenda** em `legenda.md`:
+   - uma primeira linha que recompense quem já leu;
+   - contexto e nuance, além da teoria;
+   - o pedido de envio específico;
+   - a pergunta para comentário;
+   - as fontes com links;
+   - de 3 a 5 hashtags.
+9. **Passar `references/checklist.md`** e entregar os PNGs e a legenda.
+
+## 3. Biblioteca de lâminas (`template.html`)
+
+| Componente | Classe | Para quê |
 |---|---|---|
-| 1 | **Gancho** | Um fato concreto e chocante em linguagem leiga, centralizado no meio, sobre foto P&B escurecida. ≤ 15 palavras. Ex.: "LEITE VENDEU A COMPANHIA DE LUZ DO RS POR R$ 100 MIL. ZUCCO HERDA A CONTA." Sem chapéu, sem subtítulo, sem CTA. |
-| 2 | **Prova rápida** | O conteúdo mais concreto e compartilhável sobe para cá (tabela, número). Instagram pode mostrar a lâmina 2 primeiro: tem de funcionar sozinha. |
-| 3–4 | **Explicação** | Título editorial próprio (conclusão primeiro) + 2–3 parágrafos curtos (~60–90 palavras), destaques em ocre/negrito. Nunca três lâminas densas seguidas. |
-| 5 | **Dado gigante** | Número enorme (230px) + barra de proporção + legenda. Quebra o ritmo. |
-| 6 | **Citação** | Foto de Rafael + nome + "Engenheiro civil · @urafazitos" + frase curta (≤ 12 palavras) com barra ocre. |
-| 7 | **CTA curto** | Pergunta que gera comentário ("Tua conta de luz melhorou depois da privatização?") + "Comenta com a tua cidade." + botão contornado **"SIGA @URAFAZITOS"**. Pouco conteúdo. |
+| Capa com foto | `.s.capa` | Fato chocante ou consequência; foto P&B escurecida, texto centralizado |
+| Capa sem foto | `.s.capa-tipo` | Pergunta ou conceito ("O que é socialismo?") |
+| Conceito | `.verbete` `.classe` `.def` | Definição popular de um termo |
+| Texto | `.tit` + `p` | Explicação: conclusão no título e 2–3 parágrafos curtos |
+| Tabela | `.linha-t` | Até 5 itens com valor (vendas, preços, lucros) |
+| Dado gigante | `.big` `.bar` `.leg` | Um número que choca, com barra de proporção |
+| Lista | `.lista` | De 3 a 5 itens numerados (direitos, erros, passos) |
+| Comparação | `.comp .l/.r` | Dois lados, mito × fato, capitalismo × socialismo |
+| Linha do tempo | `.tempo` | De 3 a 5 marcos históricos |
+| Frase | `.s.clara` `.frase` | A tese em até 10 palavras, fundo gelo, feita para story |
+| Citação | `.s.citacao` | Rafael com foto e frase de até 12 palavras |
+| CTA | `.btn` | Pergunta para comentário e **SIGA @URAFAZITOS** |
 
-Alterne densidade: leve → tabela → texto → texto → dado → citação → leve.
+**Tamanhos de referência:**
 
-## 3. Sistema visual
+| Elemento | Tamanho |
+|---|---|
+| Manchete da capa | 104–150px, caixa alta |
+| Título interno | 76px |
+| Texto corrido | 42px (36px se apertar) |
+| Fonte do rodapé | 27px |
 
-- **Formato:** 1080 × 1440 (3:4), igual em todas as lâminas (vira o tile da grade sem corte).
-- **Cores:** carvão `#25282A` (fundo), ocre `#D99A00` (assinatura e destaques), gelo `#F2EEE4` (texto), granito `#A94732` (golpes pequenos). Nunca azul.
-- **Fontes:** Barlow Condensed (títulos, números, rótulos; 800–900 na capa) em `assets/fonts`; Barlow (texto corrido, 400/700, Google Fonts). Nunca Barlow Condensed no texto corrido.
-- **Tamanhos:** capa 104–150px caixa alta; títulos internos 76px sentence case; texto 42px/1.42; fonte do rodapé 27px; @ 30px.
-- **Elementos fixos:** letreiro RAFAEL no canto superior direito; rodapé com @urafazitos, paginação em pontos e "ARRASTE →" (texto, não botão); fontes acima do rodapé com linha fina.
-- **Não usar:** chapéu/kicker no canto superior esquerdo, seta em caixa tipo app, botão com sombra, subtítulo na capa, data de evento na capa, fundo milimetrado.
+Se o texto estourar, encurte o texto antes de diminuir a fonte.
 
-## 4. Fluxo de trabalho
+## 4. Sistema visual (não mudar)
 
-1. **Pesquisar** fatos atuais e fontes (WebSearch). Anotar URL de cada dado.
-2. **Definir o gatilho de envio**: para quem a pessoa manda e por quê (resolver uma discussão é o mais forte: "manda pro teu tio que acha que privatizar baixa a conta").
-3. **Escrever** as 7 batidas e passar o texto no teste popular (§1).
-4. **Montar** a partir de `template.html` (cada `<section class="s" id="sN">` é uma lâmina; `#sN` na URL renderiza só ela). Assets em `assets/`.
-5. **Renderizar:** `scripts/render.sh <arquivo.html> <pasta-saida> [n_laminas]`.
-6. **Revisar visualmente** cada PNG (sobreposição de texto, estouro no rodapé, foto cortando o título) e corrigir.
-7. **Legenda** (`legenda.md`): primeira linha que recompensa quem leu, contexto e nuance, teoria se houver, pedido de envio específico, pergunta para comentário, lista de fontes com links, 3–5 hashtags.
-8. **Checklist** em `references/checklist.md` antes de entregar.
+- **Formato:** 1080 × 1440 (3:4) em todas as lâminas.
+- **Cores:**
+
+  | Cor | Hex | Uso |
+  |---|---|---|
+  | Carvão | `#25282A` | Fundo |
+  | Ocre | `#D99A00` | Destaque |
+  | Gelo | `#F2EEE4` | Texto e lâmina clara |
+  | Granito | `#A94732` | Golpe pequeno |
+
+  Nunca azul.
+- **Fontes:** Barlow Condensed nos títulos, números e rótulos (800–900 na capa), em `assets/fonts`. Barlow no texto corrido. Nunca Barlow Condensed no texto corrido.
+- **Elementos fixos:** letreiro RAFAEL no canto superior direito. Rodapé com @urafazitos, pontos de paginação e "ARRASTE →" em texto.
+- **Proibido:**
+  - chapéu ou kicker no canto superior esquerdo;
+  - seta dentro de caixa;
+  - botão com sombra;
+  - subtítulo na capa;
+  - data de evento na capa;
+  - fundo milimetrado;
+  - CTA com muito texto.
 
 ## 5. Depois de postar
 
-Medir por alcance, não por curtidas: compartilhamentos/alcance, alcance de não seguidores, novos seguidores/alcance, salvamentos, visitas ao perfil. Postar entre 19h e 21h, responder comentários na primeira hora, repostar as lâminas 2 e 5 isoladas nos stories. Comparar sempre com os próprios posts anteriores.
-
-## Exemplo completo
-
-`../exemplos/leite-zucco/` — carrossel final (v8), PNGs e legenda.
+- Avalie compartilhamentos, alcance de não seguidores, novos seguidores, salvamentos e visitas ao perfil, sempre em proporção ao alcance. Curtidas importam menos.
+- Poste entre 19h e 21h e responda os comentários na primeira hora.
+- Reposte isoladas nos stories as lâminas de tabela, dado e frase.
+- Compare sempre com os posts anteriores da própria conta.
